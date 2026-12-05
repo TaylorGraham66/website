@@ -1,10 +1,67 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
+
 export default function Navbar() {
 const [menuOpen, setMenuOpen] = useState(false);
 const [expOpen, setExpOpen] = useState(false);
 const menuRef = useRef<HTMLDivElement>(null);
+const navRef = useRef<HTMLElement>(null);
+const pathname = usePathname();
+
+// Scroll an experience entry to the center of the visible area (below the sticky navbar).
+// Entries taller than the screen are aligned to their top instead so the title stays visible.
+function centerOn(id: string, smooth: boolean) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = navRef.current?.offsetHeight ?? 0;
+  const visible = window.innerHeight - navH;
+  const { top, height } = el.getBoundingClientRect();
+  const gap = height < visible ? (visible - height) / 2 : 16;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({
+    top: window.scrollY + top - navH - gap,
+    behavior: smooth && !reduceMotion ? "smooth" : "auto",
+  });
+}
+
+// Already on /experience: scroll smoothly instead of jumping. Otherwise let the Link navigate.
+function goToExperience(e: ReactMouseEvent, id: string) {
+  setMenuOpen(false);
+  setExpOpen(false);
+  if (pathname !== "/experience") return;
+  e.preventDefault();
+  window.history.pushState(null, "", `/experience#${id}`);
+  // Wait for the mobile menu to close so the navbar height is final.
+  requestAnimationFrame(() => requestAnimationFrame(() => centerOn(id, true)));
+}
+
+// Arriving on /experience with a hash (from another page or a direct link): center that entry.
+useEffect(() => {
+  if (pathname !== "/experience") return;
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) return;
+  const frame = requestAnimationFrame(() => centerOn(id, false));
+  return () => cancelAnimationFrame(frame);
+}, [pathname]);
+
+// Hash changed while already on /experience (back/forward, or edited in the address bar).
+useEffect(() => {
+  if (pathname !== "/experience") return;
+  function onHashChange() {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) centerOn(id, true);
+  }
+  window.addEventListener("hashchange", onHashChange);
+  window.addEventListener("popstate", onHashChange);
+  return () => {
+    window.removeEventListener("hashchange", onHashChange);
+    window.removeEventListener("popstate", onHashChange);
+  };
+}, [pathname]);
+
 useEffect(() => {
 function handleClickOutside(event: MouseEvent) {
 if (
@@ -22,7 +79,7 @@ document.addEventListener("mousedown", handleClickOutside);
 return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [menuOpen]);
 return (
-<nav className="sticky top-0 z-50 bg-white/5 backdrop-blur-md border-b border-white/10 text-gray-300">
+<nav ref={navRef} className="sticky top-0 z-50 bg-white/5 backdrop-blur-md border-b border-white/10 text-gray-300">
   <div className="flex items-center justify-between px-6 md:px-10 py-4">
     <div className="hover:text-taupe-50 text-xl md:text-3xl font-semibold tracking-wide">
       <Link href="/">Taylor</Link>
@@ -33,12 +90,12 @@ return (
         <Link className="text-orange-300 hover:text-orange-200 transition-colors duration-200" href="/experience">Experience</Link>
         <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 hidden group-hover:block">
           <div className="flex flex-col bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-lg text-sm min-w-[120px] shadow-lg">
-            <Link href="/experience#msi" className="px-4 py-2 hover:text-orange-300 transition">IR Intern</Link>
-            <Link href="/experience#redteam" className="px-4 py-2 hover:text-orange-300 transition">Red Team</Link>
-            <Link href="/experience#soc" className="px-4 py-2 hover:text-orange-300 transition">SOC Analyst</Link>
-            <Link href="/experience#ssl" className="px-4 py-2 hover:text-orange-300 transition">Cyber Club</Link>
-            <Link href="/experience#research" className="px-4 py-2 hover:text-orange-300 transition">Research</Link>
-            <Link href="/experience#it" className="px-4 py-2 hover:text-orange-300 transition">IT Intern</Link>
+            <Link href="/experience#msi" scroll={false} onClick={(e) => goToExperience(e, "msi")} className="px-4 py-2 hover:text-orange-300 transition">IR Intern</Link>
+            <Link href="/experience#redteam" scroll={false} onClick={(e) => goToExperience(e, "redteam")} className="px-4 py-2 hover:text-orange-300 transition">Red Team</Link>
+            <Link href="/experience#soc" scroll={false} onClick={(e) => goToExperience(e, "soc")} className="px-4 py-2 hover:text-orange-300 transition">SOC Analyst</Link>
+            <Link href="/experience#research" scroll={false} onClick={(e) => goToExperience(e, "research")} className="px-4 py-2 hover:text-orange-300 transition">Research</Link>
+            <Link href="/experience#ssl" scroll={false} onClick={(e) => goToExperience(e, "ssl")} className="px-4 py-2 hover:text-orange-300 transition">Cyber Club</Link>
+            <Link href="/experience#it" scroll={false} onClick={(e) => goToExperience(e, "it")} className="px-4 py-2 hover:text-orange-300 transition">IT Intern</Link>
           </div>
         </div>
       </div>
@@ -58,12 +115,12 @@ return (
     </button>
     {expOpen && (
     <div className="flex flex-col pl-4 text-sm">
-      <Link href="/experience#msi" className="py-1">IR Intern</Link>
-      <Link href="/experience#redteam" className="py-1">Red Team</Link>
-      <Link href="/experience#soc" className="py-1">SOC Analyst</Link>
-      <Link href="/experience#research" className="py-1">Research</Link>
-      <Link href="/experience#ssl" className="py-1">SSL</Link>
-      <Link href="/experience#it" className="py-1">IT Intern</Link>
+      <Link href="/experience#msi" scroll={false} onClick={(e) => goToExperience(e, "msi")} className="py-1">IR Intern</Link>
+      <Link href="/experience#redteam" scroll={false} onClick={(e) => goToExperience(e, "redteam")} className="py-1">Red Team</Link>
+      <Link href="/experience#soc" scroll={false} onClick={(e) => goToExperience(e, "soc")} className="py-1">SOC Analyst</Link>
+      <Link href="/experience#research" scroll={false} onClick={(e) => goToExperience(e, "research")} className="py-1">Research</Link>
+      <Link href="/experience#ssl" scroll={false} onClick={(e) => goToExperience(e, "ssl")} className="py-1">SSL</Link>
+      <Link href="/experience#it" scroll={false} onClick={(e) => goToExperience(e, "it")} className="py-1">IT Intern</Link>
     </div>)}
 
     <Link href="/projects" className="py-2 text-red-300">Projects</Link>
