@@ -1,57 +1,113 @@
+import Link from "next/link";
+
+type Item = {
+  title: string;
+  text?: string;
+  bullets?: string[];
+  link?: { href: string; label: string };
+  color: string;
+  bar: string;
+  hover: string;
+  marker: string;
+};
+
+const items: Item[] = [
+  {
+    title: "Binge, Bot, Repeat: Unpacking the Ecosystem of Video Piracy on Telegram",
+    text: "Collaborated with other researchers to publish a paper on video piracy within Telegram.",
+    link: { href: "/publications", label: "View on publications page →" },
+    color: "text-green-300",
+    bar: "from-green-400",
+    hover: "hover:border-green-400/40",
+    marker: "marker:text-green-300",
+  },
+  {
+    title: "Cybersecurity Clinic Simulated Attack",
+    bullets: [
+      "Worked within a group to create a fake 5-page Critical Infrastructure company security document",
+      "Traded documents and simulated attacks on the other CI company",
+      "Gave a 10-minute presentation on the findings and simulated scenario",
+    ],
+    color: "text-orange-300",
+    bar: "from-orange-400",
+    hover: "hover:border-orange-400/40",
+    marker: "marker:text-orange-300",
+  },
+  {
+    title: "Cloud Security Presentation",
+    text: "Taught cloud security principles to cybersecurity underclassmen and created hands-on PicoCTF challenges to reinforce the concepts.",
+    link: { href: "/projects#cloudsecurity", label: "View on projects page →" },
+    color: "text-blue-300",
+    bar: "from-blue-400",
+    hover: "hover:border-blue-400/40",
+    marker: "marker:text-blue-300",
+  },
+  {
+    title: "Privilege Escalation Presentation",
+    text: "Demonstrated SUID and CronJob misconfiguration exploits live on a purpose-built vulnerable Linux VM to teach privilege escalation to club members.",
+    link: { href: "/projects#privesc", label: "View on projects page →" },
+    color: "text-red-300",
+    bar: "from-red-400",
+    hover: "hover:border-red-400/40",
+    marker: "marker:text-red-300",
+  },
+];
+
 export default function CxC() {
   return (
-    <div className="min-h-[calc(100vh-64px)] px-6 py-20 flex justify-center">
-      <div className="max-w-4xl w-full">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
-          CxC
-        </h1>
-        <p className="text-gray-400 mb-12 text-base md:text-lg">
-          The <a href="https://www.lsu.edu/cxc/index.php" target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:text-purple-200 transition-colors duration-200">Communication across the Curriculum (CxC)</a> program at LSU is a university-wide initiative that develops students communication skills across written, oral, visual, and technological disciplines. The projects below represent my work and projects relating to this program.
-        </p>
-        <div className="flex flex-col gap-6">
-          <div className="group p-6 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-green-400/40 hover:bg-white/10 transition">
-            <h2 className="text-xl md:text-2xl font-semibold text-green-300 mb-3">
-              Binge, Bot, Repeat: Unpacking the Ecosystem of Video Piracy on Telegram
-            </h2>
-            <p className="text-gray-300 text-sm md:text-base mb-4">
-              Collaborated with other researchers to publish a paper on video piracy within Telegram.
-            </p>
-            <a href="/publications" className="text-sm text-green-300 group-hover:underline">
-              View on publications page →
-            </a>
-          </div>
-          <div className="group p-6 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-orange-400/40 hover:bg-white/10 transition">
-            <h2 className="text-xl md:text-2xl font-semibold text-orange-300 mb-3">
-              Cybersecurity Clinic Simulated Attack
-            </h2>
-            <ul className="list-disc pl-6 space-y-2 text-gray-200 text-sm md:text-base">
-              <li>Worked within a group to create a fake 5-page Critical Infrastructure company security document</li>
-              <li>Traded documents and simulated attacks on the other CI company</li>
-              <li>Gave a 10-minute presentation on the findings and simulated scenario</li>
-            </ul>
-          </div>
-          <div className="group p-6 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-blue-400/40 hover:bg-white/10 transition">
-            <h2 className="text-xl md:text-2xl font-semibold text-blue-300 mb-3">
-              Cloud Security Presentation
-            </h2>
-            <p className="text-gray-300 text-sm md:text-base mb-4">
-              Taught cloud security principles to cybersecurity underclassmen and created hands-on PicoCTF challenges to reinforce the concepts.
-            </p>
-            <a href="/projects#cloudsecurity" className="text-sm text-blue-300 group-hover:underline">
-              View on projects page →
-            </a>
-          </div>
-          <div className="group p-6 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-red-400/40 hover:bg-white/10 transition">
-            <h2 className="text-xl md:text-2xl font-semibold text-red-300 mb-3">
-              Privilege Escalation Presentation
-            </h2>
-            <p className="text-gray-300 text-sm md:text-base mb-4">
-              Demonstrated SUID and CronJob misconfiguration exploits live on a purpose-built vulnerable Linux VM to teach privilege escalation to club members.
-            </p>
-            <a href="/projects#privesc" className="text-sm text-red-300 group-hover:underline">
-              View on projects page →
-            </a>
-          </div>
+    <div className="min-h-[calc(100dvh-4.5rem)] px-[clamp(1rem,3vw,3rem)] py-[clamp(2.5rem,7vh,6rem)]">
+      <div className="mx-auto flex w-full max-w-[min(100%,120rem)] flex-col gap-[clamp(2rem,6vh,5rem)]">
+
+        {/* Header */}
+        <header className="text-center">
+          <h1 className="bg-linear-to-r from-green-300 via-blue-300 to-red-300 bg-clip-text text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-transparent">
+            CxC
+          </h1>
+          <p className="mx-auto mt-[clamp(0.75rem,2vh,1.5rem)] max-w-[70ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] leading-relaxed text-gray-300">
+            The{" "}
+            <a
+              href="https://www.lsu.edu/cxc/index.php"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-purple-300 transition-colors duration-200 hover:text-purple-200"
+            >
+              Communication across the Curriculum (CxC)
+            </a>{" "}
+            program at LSU is a university-wide initiative that develops students communication skills across written, oral, visual, and technological disciplines. The projects below represent my work and projects relating to this program.
+          </p>
+        </header>
+
+        {/* Cards: one column on phones/tablets, two on wide screens (equal heights per row) */}
+        <div className="grid gap-[clamp(1rem,1.5vw,2.25rem)] lg:grid-cols-2">
+          {items.map((item) => (
+            <article
+              key={item.title}
+              className={`group relative flex flex-col overflow-hidden rounded-[clamp(0.75rem,1vw,1.5rem)] border border-white/10 bg-white/5 p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition hover:bg-white/10 ${item.hover}`}
+            >
+              <div className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r ${item.bar} to-transparent`} />
+              <h2 className={`mb-[clamp(0.5rem,1.5vh,1.25rem)] text-[clamp(1.25rem,0.9rem+1vw,2.6rem)] font-semibold leading-tight ${item.color}`}>
+                {item.title}
+              </h2>
+              {item.text && (
+                <p className="text-[clamp(0.95rem,0.7rem+0.45vw,1.6rem)] leading-relaxed text-gray-300">{item.text}</p>
+              )}
+              {item.bullets && (
+                <ul className={`list-disc space-y-2 pl-[1.25em] text-[clamp(0.95rem,0.7rem+0.45vw,1.6rem)] leading-relaxed text-gray-200 ${item.marker}`}>
+                  {item.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {item.link && (
+                <Link
+                  href={item.link.href}
+                  className={`mt-auto self-start pt-[clamp(1rem,2vh,1.75rem)] text-[clamp(0.85rem,0.7rem+0.35vw,1.3rem)] group-hover:underline ${item.color}`}
+                >
+                  {item.link.label}
+                </Link>
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </div>
