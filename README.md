@@ -30,7 +30,6 @@ A personal portfolio site showcasing my skills, experience, and projects.
 - Projects
 - Skills & Tools
 - CxC
-- Publications
 
 ## Notes
 
@@ -40,8 +39,8 @@ A personal portfolio site showcasing my skills, experience, and projects.
 - [x] Projects and Skills pages implemented
 - [x] Every page responsive to screen size
 - [x] Add animations for mobile
+- [x] Combine the Publications and CxC pages
 
 **To do**
 
-- [ ] Combine the Publications and CxC pages
 - [ ] Add affiliations somewhere on the site
