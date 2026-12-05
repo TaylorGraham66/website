@@ -127,8 +127,11 @@ export default function Navbar() {
         ref={barRef}
         className="flex items-center justify-between px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] py-[clamp(0.85rem,0.6rem+0.47vw,1.35rem)]"
       >
-        <div className="text-[clamp(1.3rem,0.95rem+0.95vw,2.35rem)] font-semibold leading-tight tracking-wide transition-colors duration-200 hover:text-taupe-50">
-          <Link href="/" onClick={closeMenu}>Taylor</Link>
+        {/* Name styled like the home page heading (orange shimmer gradient, bold); links home */}
+        <div className="whitespace-nowrap text-[clamp(1.3rem,0.95rem+0.95vw,2.35rem)] font-bold leading-tight">
+          <Link href="/" onClick={closeMenu} className="name-gradient transition-opacity duration-200 hover:opacity-80">
+            Taylor Graham
+          </Link>
         </div>
 
         {/* Desktop links */}

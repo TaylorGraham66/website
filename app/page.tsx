@@ -53,9 +53,10 @@ export default function Home() {
           </div>
           <div className="flex shrink-0 justify-center lg:pr-[clamp(0rem,6vw,10rem)]">
             <Image
-              src="/images/headshot.JPG"
-              width={640}
-              height={640}
+              // Square crop of headshot.png: head centered left-to-right, head and shoulders centered top-to-bottom
+              src="/images/headshot-portrait.png"
+              width={937}
+              height={937}
               sizes="(min-width: 1024px) 28rem, 60vw"
               priority
               alt="Profile"
