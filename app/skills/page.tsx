@@ -17,6 +17,9 @@ export default function Skills() {
       skills: [
         "Splunk Enterprise Security",
         "Splunk SOAR",
+        "Palo Alto XDR",
+        "Palo Alto XSOAR",
+        "Sliver",
         "Wireshark",
         "Nmap",
       ],
