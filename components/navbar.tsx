@@ -7,7 +7,6 @@ import type { MouseEvent as ReactMouseEvent } from "react";
 export default function Navbar() {
 const [menuOpen, setMenuOpen] = useState(false);
 const [expOpen, setExpOpen] = useState(false);
-const menuRef = useRef<HTMLDivElement>(null);
 const navRef = useRef<HTMLElement>(null);
 const pathname = usePathname();
 
@@ -62,22 +61,21 @@ useEffect(() => {
   };
 }, [pathname]);
 
+function closeMenu() {
+  setMenuOpen(false);
+  setExpOpen(false);
+}
+
+// Close the mobile menu on any tap/click outside the navbar. The whole navbar counts as "inside" so the
+// ☰ button's own toggle isn't undone by this handler (which used to reopen the menu instantly).
 useEffect(() => {
-function handleClickOutside(event: MouseEvent) {
-if (
-menuRef.current &&
-event.target instanceof Node &&
-!menuRef.current.contains(event.target)
-      ) {
-setMenuOpen(false);
-setExpOpen(false);
-      }
-    }
-if (menuOpen) {
-document.addEventListener("mousedown", handleClickOutside);
-    }
-return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [menuOpen]);
+  if (!menuOpen) return;
+  function handleOutside(event: PointerEvent) {
+    if (navRef.current && event.target instanceof Node && !navRef.current.contains(event.target)) closeMenu();
+  }
+  document.addEventListener("pointerdown", handleOutside);
+  return () => document.removeEventListener("pointerdown", handleOutside);
+}, [menuOpen]);
 return (
 <nav ref={navRef} className="sticky top-0 z-50 bg-white/5 backdrop-blur-md border-b border-white/10 text-gray-300">
   <div className="flex items-center justify-between px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] py-[clamp(0.85rem,0.6rem+0.47vw,1.35rem)]">
@@ -108,8 +106,8 @@ return (
     <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-[clamp(1.5rem,1.2rem+1.3vw,1.9rem)] leading-none">☰</button>
   </div>
   {menuOpen && (
-  <div ref={menuRef} className="md:hidden flex flex-col gap-[0.4em] px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] pb-[1.25em] text-[clamp(1rem,0.8rem+0.7vw,1.3rem)]">
-    <Link href="/" className="py-2">Home</Link>
+  <div className="md:hidden flex flex-col gap-[0.4em] px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] pb-[1.25em] text-[clamp(1rem,0.8rem+0.7vw,1.3rem)]">
+    <Link href="/" onClick={closeMenu} className="py-2">Home</Link>
     <button onClick={() => setExpOpen(!expOpen)} className="text-left py-2 text-orange-300">
                 Experience
     </button>
@@ -123,10 +121,10 @@ return (
       <Link href="/experience#it" scroll={false} onClick={(e) => goToExperience(e, "it")} className="py-1">IT Intern</Link>
     </div>)}
 
-    <Link href="/projects" className="py-2 text-red-300">Projects</Link>
-    <Link href="/skills" className="py-2 text-amber-300">Skills</Link>
-    <Link href="/cxc" className="py-2 text-green-300">CxC</Link>
-    <Link href="/publications" className="py-2 text-purple-300">Publications</Link>
+    <Link href="/projects" onClick={closeMenu} className="py-2 text-red-300">Projects</Link>
+    <Link href="/skills" onClick={closeMenu} className="py-2 text-amber-300">Skills</Link>
+    <Link href="/cxc" onClick={closeMenu} className="py-2 text-green-300">CxC</Link>
+    <Link href="/publications" onClick={closeMenu} className="py-2 text-purple-300">Publications</Link>
   </div>)}
 </nav>
   );
