@@ -80,22 +80,22 @@ return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [menuOpen]);
 return (
 <nav ref={navRef} className="sticky top-0 z-50 bg-white/5 backdrop-blur-md border-b border-white/10 text-gray-300">
-  <div className="flex items-center justify-between px-6 md:px-10 py-4">
-    <div className="hover:text-taupe-50 text-xl md:text-3xl font-semibold tracking-wide">
+  <div className="flex items-center justify-between px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] py-[clamp(0.85rem,0.6rem+0.47vw,1.35rem)]">
+    <div className="hover:text-taupe-50 text-[clamp(1.3rem,0.95rem+0.95vw,2.35rem)] leading-tight font-semibold tracking-wide">
       <Link href="/">Taylor</Link>
     </div>
 
-    <div className="hidden md:flex items-center gap-8 text-lg">
+    <div className="hidden md:flex items-center gap-[clamp(1rem,0.45rem+1.5vw,2.5rem)] text-[clamp(0.9rem,0.65rem+0.55vw,1.4rem)]">
       <div className="relative group">
         <Link className="text-orange-300 hover:text-orange-200 transition-colors duration-200" href="/experience">Experience</Link>
         <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 hidden group-hover:block">
-          <div className="flex flex-col bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-lg text-sm min-w-[120px] shadow-lg">
-            <Link href="/experience#msi" scroll={false} onClick={(e) => goToExperience(e, "msi")} className="px-4 py-2 hover:text-orange-300 transition">IR Intern</Link>
-            <Link href="/experience#redteam" scroll={false} onClick={(e) => goToExperience(e, "redteam")} className="px-4 py-2 hover:text-orange-300 transition">Red Team</Link>
-            <Link href="/experience#soc" scroll={false} onClick={(e) => goToExperience(e, "soc")} className="px-4 py-2 hover:text-orange-300 transition">SOC Analyst</Link>
-            <Link href="/experience#research" scroll={false} onClick={(e) => goToExperience(e, "research")} className="px-4 py-2 hover:text-orange-300 transition">Research</Link>
-            <Link href="/experience#ssl" scroll={false} onClick={(e) => goToExperience(e, "ssl")} className="px-4 py-2 hover:text-orange-300 transition">Cyber Club</Link>
-            <Link href="/experience#it" scroll={false} onClick={(e) => goToExperience(e, "it")} className="px-4 py-2 hover:text-orange-300 transition">IT Intern</Link>
+          <div className="flex flex-col bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-lg text-[clamp(0.8rem,0.55rem+0.38vw,1.1rem)] min-w-[9em] shadow-lg">
+            <Link href="/experience#msi" scroll={false} onClick={(e) => goToExperience(e, "msi")} className="px-[1.15em] py-[0.6em] hover:text-orange-300 transition">IR Intern</Link>
+            <Link href="/experience#redteam" scroll={false} onClick={(e) => goToExperience(e, "redteam")} className="px-[1.15em] py-[0.6em] hover:text-orange-300 transition">Red Team</Link>
+            <Link href="/experience#soc" scroll={false} onClick={(e) => goToExperience(e, "soc")} className="px-[1.15em] py-[0.6em] hover:text-orange-300 transition">SOC Analyst</Link>
+            <Link href="/experience#research" scroll={false} onClick={(e) => goToExperience(e, "research")} className="px-[1.15em] py-[0.6em] hover:text-orange-300 transition">Research</Link>
+            <Link href="/experience#ssl" scroll={false} onClick={(e) => goToExperience(e, "ssl")} className="px-[1.15em] py-[0.6em] hover:text-orange-300 transition">Cyber Club</Link>
+            <Link href="/experience#it" scroll={false} onClick={(e) => goToExperience(e, "it")} className="px-[1.15em] py-[0.6em] hover:text-orange-300 transition">IT Intern</Link>
           </div>
         </div>
       </div>
@@ -105,16 +105,16 @@ return (
       <Link className="text-green-300 hover:text-green-200 transition-colors duration-200" href="/cxc">CxC</Link>
       <Link className="text-purple-300 hover:text-purple-200 transition-colors duration-200" href="/publications">Publications</Link>
     </div>
-    <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-2xl">☰</button>
+    <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-[clamp(1.5rem,1.2rem+1.3vw,1.9rem)] leading-none">☰</button>
   </div>
   {menuOpen && (
-  <div ref={menuRef} className="md:hidden flex flex-col gap-2 px-6 pb-4">
+  <div ref={menuRef} className="md:hidden flex flex-col gap-[0.4em] px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] pb-[1.25em] text-[clamp(1rem,0.8rem+0.7vw,1.3rem)]">
     <Link href="/" className="py-2">Home</Link>
     <button onClick={() => setExpOpen(!expOpen)} className="text-left py-2 text-orange-300">
                 Experience
     </button>
     {expOpen && (
-    <div className="flex flex-col pl-4 text-sm">
+    <div className="flex flex-col pl-[1.25em] text-[0.85em]">
       <Link href="/experience#msi" scroll={false} onClick={(e) => goToExperience(e, "msi")} className="py-1">IR Intern</Link>
       <Link href="/experience#redteam" scroll={false} onClick={(e) => goToExperience(e, "redteam")} className="py-1">Red Team</Link>
       <Link href="/experience#soc" scroll={false} onClick={(e) => goToExperience(e, "soc")} className="py-1">SOC Analyst</Link>
