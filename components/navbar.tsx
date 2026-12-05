@@ -17,7 +17,6 @@ const pageLinks = [
   { href: "/projects", label: "Projects", mobileLabel: "Projects", color: "text-red-300 hover:text-red-200" },
   { href: "/skills", label: "Skills & Tools", mobileLabel: "Skills", color: "text-amber-300 hover:text-amber-200" },
   { href: "/cxc", label: "CxC", mobileLabel: "CxC", color: "text-green-300 hover:text-green-200" },
-  { href: "/publications", label: "Publications", mobileLabel: "Publications", color: "text-purple-300 hover:text-purple-200" },
 ];
 
 // How long the mobile menu takes to open/close (keep in step with duration-300 below).

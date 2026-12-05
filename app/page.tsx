@@ -34,14 +34,6 @@ const cards = [
     color: "text-green-300",
     hover: "hover:border-green-400/40",
   },
-  {
-    href: "/publications",
-    title: "Publications",
-    text: "Peer-reviewed research on video piracy and bot-driven content distribution within Telegram.",
-    cta: "Read publications →",
-    color: "text-purple-300",
-    hover: "hover:border-purple-400/40",
-  },
 ];
 
 export default function Home() {
@@ -72,13 +64,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Section cards: 1 per row on phones, 2 on large phones, 3 on tablets, 5 on desktops (leftovers centered) */}
+        {/* Section cards: 1 per row on phones, 2×2 on large phones and tablets, 4 across on desktops */}
         <section className="stagger flex flex-wrap justify-center gap-(--g) [--g:clamp(1rem,1.5vw,2.25rem)]">
           {cards.map((c) => (
             <Link
               key={c.href}
               href={c.href}
-              className="basis-full sm:basis-[calc((100%-var(--g))/2)] md:basis-[calc((100%-2*var(--g))/3)] lg:basis-[calc((100%-4*var(--g))/5)]"
+              className="basis-full sm:basis-[calc((100%-var(--g))/2)] lg:basis-[calc((100%-3*var(--g))/4)]"
             >
               <div
                 className={`group flex h-full cursor-pointer flex-col items-center rounded-[clamp(0.75rem,1vw,1.5rem)] border border-white/10 bg-white/5 p-[clamp(1rem,0.6rem+1.1vw,2.25rem)] text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-2xl motion-reduce:hover:translate-y-0 ${c.hover}`}
