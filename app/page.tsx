@@ -73,7 +73,7 @@ export default function Home() {
         </section>
 
         {/* Section cards: 1 per row on phones, 2 on large phones, 3 on tablets, 5 on desktops (leftovers centered) */}
-        <section className="flex flex-wrap justify-center gap-(--g) [--g:clamp(1rem,1.5vw,2.25rem)]">
+        <section className="stagger flex flex-wrap justify-center gap-(--g) [--g:clamp(1rem,1.5vw,2.25rem)]">
           {cards.map((c) => (
             <Link
               key={c.href}
@@ -81,7 +81,7 @@ export default function Home() {
               className="basis-full sm:basis-[calc((100%-var(--g))/2)] md:basis-[calc((100%-2*var(--g))/3)] lg:basis-[calc((100%-4*var(--g))/5)]"
             >
               <div
-                className={`group flex h-full cursor-pointer flex-col items-center rounded-[clamp(0.75rem,1vw,1.5rem)] border border-white/10 bg-white/5 p-[clamp(1rem,0.6rem+1.1vw,2.25rem)] text-center backdrop-blur-md transition hover:bg-white/10 ${c.hover}`}
+                className={`group flex h-full cursor-pointer flex-col items-center rounded-[clamp(0.75rem,1vw,1.5rem)] border border-white/10 bg-white/5 p-[clamp(1rem,0.6rem+1.1vw,2.25rem)] text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-2xl motion-reduce:hover:translate-y-0 ${c.hover}`}
               >
                 <h2 className={`mb-[clamp(0.5rem,1vh,1rem)] text-[clamp(1.25rem,0.95rem+0.9vw,2.4rem)] font-semibold ${c.color}`}>
                   {c.title}

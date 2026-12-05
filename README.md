@@ -39,9 +39,9 @@ A personal portfolio site showcasing my skills, experience, and projects.
 - [x] Experience laid out as a timeline
 - [x] Projects and Skills pages implemented
 - [x] Every page responsive to screen size
+- [x] Add animations for mobile
 
 **To do**
 
 - [ ] Combine the Publications and CxC pages
 - [ ] Add affiliations somewhere on the site
-- [ ] Add animations for mobile

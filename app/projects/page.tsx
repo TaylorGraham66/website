@@ -203,6 +203,15 @@ export default function Projects() {
     <main className="px-[clamp(1rem,3vw,3rem)] py-[clamp(2.5rem,7vh,6rem)] text-white">
       <div className="mx-auto flex w-full max-w-[min(100%,140rem)] flex-col gap-[clamp(2.5rem,7vh,6rem)]">
 
+        {/* Header (same format as Experience and Skills; title uses the Projects red from the navbar and home page) */}
+        <header className="text-center">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-red-300">
+            Projects
+          </h1>
+          <p className="mx-auto mt-3 max-w-[60ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] text-gray-300">
+            Apps, labs, presentations, and builds.
+          </p>
+        </header>
 
         {/* Carousel */}
         <section
@@ -220,13 +229,13 @@ export default function Projects() {
             alt=""
             fill
             sizes="100vw"
-            className="scale-110 object-cover opacity-60 blur-2xl"
+            className="fade-in scale-110 object-cover opacity-60 blur-2xl"
           />
           {current.gallery ? (
             /* Several phone screenshots side by side: 2 on phones, 3 on small tablets, 4 on larger screens */
             <div
               key={current.id}
-              className="absolute inset-0 flex items-center justify-center gap-[clamp(0.5rem,1.5vw,2rem)] px-[clamp(3.5rem,8vw,8rem)] pb-[clamp(6.5rem,15vh,11rem)] pt-[clamp(0.75rem,2vw,2.5rem)]"
+              className="slide-in absolute inset-0 flex items-center justify-center gap-[clamp(0.5rem,1.5vw,2rem)] px-[clamp(3.5rem,8vw,8rem)] pb-[clamp(6.5rem,15vh,11rem)] pt-[clamp(0.75rem,2vw,2.5rem)]"
             >
               {current.gallery.map((shot, i) => (
                 <div
@@ -254,14 +263,14 @@ export default function Projects() {
               fill
               sizes="(min-width: 1024px) 80vw, 100vw"
               priority={index === 0}
-              className="object-contain p-[clamp(0.75rem,2vw,2.5rem)] pb-[clamp(6.5rem,15vh,11rem)]"
+              className="slide-in object-contain p-[clamp(0.75rem,2vw,2.5rem)] pb-[clamp(6.5rem,15vh,11rem)]"
             />
           )}
 
           <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
 
           {/* Title + dates */}
-          <div className="absolute inset-x-0 bottom-[clamp(2.25rem,5vh,4rem)] px-[clamp(3.5rem,8vw,8rem)] text-center">
+          <div key={`title-${current.id}`} className="rise-in absolute inset-x-0 bottom-[clamp(2.25rem,5vh,4rem)] px-[clamp(3.5rem,8vw,8rem)] text-center">
             <a
               href={`#${current.id}`}
               className="text-[clamp(1.4rem,0.9rem+2vw,3.75rem)] font-bold leading-tight transition hover:text-orange-400"
@@ -307,7 +316,7 @@ export default function Projects() {
               >
                 {/* Card */}
                 <article
-                  className={`relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-colors ${a.hover} ${
+                  className={`reveal relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:hover:translate-y-0 ${a.hover} ${
                     i % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
@@ -336,7 +345,7 @@ export default function Projects() {
 
                 {/* Image (or a row of app screenshots, staggered; 2×2 on phones) */}
                 {project.gallery ? (
-                  <div className="grid grid-cols-2 gap-[clamp(0.75rem,1.5vw,1.75rem)] sm:grid-cols-4">
+                  <div className="reveal grid grid-cols-2 gap-[clamp(0.75rem,1.5vw,1.75rem)] sm:grid-cols-4">
                     {project.gallery.map((shot, k) => (
                       <Image
                         key={shot.src}
@@ -350,7 +359,7 @@ export default function Projects() {
                     ))}
                   </div>
                 ) : (
-                <div className="flex items-center justify-center">
+                <div className="reveal flex items-center justify-center">
                   <Image
                     src={project.image}
                     alt={project.title}

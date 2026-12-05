@@ -336,7 +336,7 @@ export default function Experience() {
 
         {/* Header */}
         <header className="mb-[clamp(3rem,8vh,6rem)] text-center">
-          <h1 className="bg-linear-to-r from-orange-300 via-cyan-300 to-purple-300 bg-clip-text text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-transparent">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-orange-300">
             Experience
           </h1>
           <p className="mx-auto mt-3 max-w-[60ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] text-gray-300">
@@ -376,7 +376,7 @@ export default function Experience() {
 
                 {/* Card */}
                 <article
-                  className={`relative col-start-2 row-start-1 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${a.hover} ${
+                  className={`reveal relative col-start-2 row-start-1 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${a.hover} ${
                     cardRight ? "md:col-start-3" : "md:col-start-1"
                   }`}
                 >
@@ -391,7 +391,7 @@ export default function Experience() {
                           {job.title}
                         </h2>
                         {job.current && (
-                          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${a.chip}`}>
+                          <span className={`rounded-none border px-2.5 py-0.5 text-xs font-medium ${a.chip}`}>
                             Current
                           </span>
                         )}
@@ -431,7 +431,7 @@ export default function Experience() {
                 {/* Large art on the opposite side (desktop) */}
                 <div
                   aria-hidden="true"
-                  className={`hidden min-w-0 row-start-1 flex-col items-center justify-center gap-[clamp(1rem,2vh,2rem)] px-[clamp(1rem,2vw,3rem)] md:flex ${
+                  className={`reveal hidden min-w-0 row-start-1 flex-col items-center justify-center gap-[clamp(1rem,2vh,2rem)] px-[clamp(1rem,2vw,3rem)] md:flex ${
                     cardRight ? "md:col-start-1" : "md:col-start-3"
                   }`}
                 >

@@ -85,7 +85,7 @@ const categories: Category[] = [
     ],
   },
   {
-    title: "Platforms & Technologies",
+    title: "Technologies",
     text: "text-green-300",
     bar: "from-green-400",
     glow: "bg-green-500/15",
@@ -94,7 +94,7 @@ const categories: Category[] = [
     skills: ["Linux CLI", "Tailscale", "Git", "MS365"],
   },
   {
-    title: "Programming Languages",
+    title: "Programming",
     text: "text-blue-300",
     bar: "from-blue-400",
     glow: "bg-blue-500/15",
@@ -115,7 +115,7 @@ export default function Skills() {
 
         {/* Header */}
         <header className="text-center">
-          <h1 className="bg-linear-to-r from-amber-300 via-red-300 to-blue-300 bg-clip-text text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-transparent">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-amber-300">
             Skills & Tools
           </h1>
           <p className="mx-auto mt-3 max-w-[60ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] text-gray-300">
@@ -126,7 +126,7 @@ export default function Skills() {
         {categories.map((cat, ci) => (
           <section key={cat.title} aria-labelledby={`skill-cat-${ci}`}>
             {/* Category heading with fading rules on each side */}
-            <div className="mb-[clamp(1.25rem,3vh,2.5rem)] flex items-center gap-[clamp(0.75rem,2vw,2rem)]">
+            <div className="reveal mb-[clamp(1.25rem,3vh,2.5rem)] flex items-center gap-[clamp(0.75rem,2vw,2rem)]">
               <span aria-hidden="true" className={`h-px flex-1 bg-linear-to-r from-transparent ${cat.line}`} />
               <h2
                 id={`skill-cat-${ci}`}
@@ -143,8 +143,8 @@ export default function Skills() {
                   key={skill}
                   className={
                     cat.featured
-                      ? "w-full sm:w-[calc((100%-var(--g))/2)] lg:w-[calc((100%-2*var(--g))/3)] lg:max-w-[34rem]"
-                      : "w-[calc((100%-var(--g))/2)] md:w-[calc((100%-3*var(--g))/4)]"
+                      ? "reveal w-full sm:w-[calc((100%-var(--g))/2)] lg:w-[calc((100%-2*var(--g))/3)] lg:max-w-[34rem]"
+                      : "reveal w-[calc((100%-var(--g))/2)] md:w-[calc((100%-3*var(--g))/4)]"
                   }
                 >
                   <div
