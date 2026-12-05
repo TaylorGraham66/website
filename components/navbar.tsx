@@ -17,7 +17,6 @@ const pageLinks = [
   { href: "/projects", label: "Projects", mobileLabel: "Projects", color: "text-red-300 hover:text-red-200" },
   { href: "/skills", label: "Skills & Tools", mobileLabel: "Skills", color: "text-amber-300 hover:text-amber-200" },
   { href: "/cxc", label: "CxC", mobileLabel: "CxC", color: "text-green-300 hover:text-green-200" },
-  { href: "/publications", label: "Publications", mobileLabel: "Publications", color: "text-purple-300 hover:text-purple-200" },
 ];
 
 // How long the mobile menu takes to open/close (keep in step with duration-300 below).
@@ -128,8 +127,11 @@ export default function Navbar() {
         ref={barRef}
         className="flex items-center justify-between px-[clamp(1.25rem,0.65rem+1.7vw,3rem)] py-[clamp(0.85rem,0.6rem+0.47vw,1.35rem)]"
       >
-        <div className="text-[clamp(1.3rem,0.95rem+0.95vw,2.35rem)] font-semibold leading-tight tracking-wide transition-colors duration-200 hover:text-taupe-50">
-          <Link href="/" onClick={closeMenu}>Taylor</Link>
+        {/* Name styled like the home page heading (orange shimmer gradient, bold); links home */}
+        <div className="whitespace-nowrap text-[clamp(1.3rem,0.95rem+0.95vw,2.35rem)] font-bold leading-tight">
+          <Link href="/" onClick={closeMenu} className="name-gradient transition-opacity duration-200 hover:opacity-80">
+            Taylor Graham
+          </Link>
         </div>
 
         {/* Desktop links */}

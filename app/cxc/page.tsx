@@ -2,9 +2,11 @@ import Link from "next/link";
 
 type Item = {
   title: string;
+  // Paper details: authors (my name highlighted) and where it was published
+  paper?: { authors: string[]; me: string; venue: string; authorColor: string };
   text?: string;
   bullets?: string[];
-  link?: { href: string; label: string };
+  link?: { href: string; label: string; external?: boolean };
   color: string;
   bar: string;
   hover: string;
@@ -12,10 +14,19 @@ type Item = {
 };
 
 const items: Item[] = [
+    {
+    title: "Mainframe",
+    text: "Collaborate with a five-member development team to design, develop, and showcase a gamified cybersecurity learning application using React Native, Node.js, Supabase, and AI-assisted development tools.",
+    link: { href: "/projects#mainframe", label: "View on projects page →" },
+    color: "text-cyan-300",
+    bar: "from-cyan-400",
+    hover: "hover:border-cyan-400/40",
+    marker: "marker:text-cyan-300",
+  },
   {
     title: "Binge, Bot, Repeat: Unpacking the Ecosystem of Video Piracy on Telegram",
-    text: "Collaborated with other researchers to publish a paper on video piracy within Telegram.",
-    link: { href: "/publications", label: "View on publications page →" },
+    text: "This paper examines how bots automate the large-scale distribution and monetization of pirated video on Telegram, mapping the ecosystem, its detection-evasion techniques, and what it means for copyright enforcement.",
+    link: { href: "https://arxiv.org/abs/2605.08418", label: "Read on arXiv →", external: true },
     color: "text-green-300",
     bar: "from-green-400",
     hover: "hover:border-green-400/40",
@@ -23,11 +34,7 @@ const items: Item[] = [
   },
   {
     title: "Cybersecurity Clinic Simulated Attack",
-    bullets: [
-      "Worked within a group to create a fake 5-page Critical Infrastructure company security document",
-      "Traded documents and simulated attacks on the other CI company",
-      "Gave a 10-minute presentation on the findings and simulated scenario",
-    ],
+    text: "Collaborated with a team to develop a security plan for a fictional critical infrastructure company, conduct simulated cyberattacks, and present findings and security recommendations.",
     color: "text-orange-300",
     bar: "from-orange-400",
     hover: "hover:border-orange-400/40",
@@ -88,6 +95,21 @@ export default function CxC() {
               <h2 className={`mb-[clamp(0.5rem,1.5vh,1.25rem)] text-[clamp(1.25rem,0.9rem+1vw,2.6rem)] font-semibold leading-tight ${item.color}`}>
                 {item.title}
               </h2>
+              {item.paper && (
+                <>
+                  <p className={`text-[clamp(0.9rem,0.7rem+0.45vw,1.55rem)] font-semibold leading-relaxed ${item.paper.authorColor}`}>
+                    {item.paper.authors.map((name, k) => (
+                      <span key={name}>
+                        {k > 0 && ", "}
+                        {name === item.paper!.me ? <span className={`font-bold ${item.color}`}>{name}</span> : name}
+                      </span>
+                    ))}
+                  </p>
+                  <p className="mb-[clamp(0.75rem,2vh,1.75rem)] mt-1 text-[clamp(0.85rem,0.65rem+0.4vw,1.4rem)] text-gray-400">
+                    {item.paper.venue}
+                  </p>
+                </>
+              )}
               {item.text && (
                 <p className="text-[clamp(0.95rem,0.7rem+0.45vw,1.6rem)] leading-relaxed text-gray-300">{item.text}</p>
               )}
@@ -101,6 +123,8 @@ export default function CxC() {
               {item.link && (
                 <Link
                   href={item.link.href}
+                  // External links (arXiv) open in a new tab
+                  {...(item.link.external && { target: "_blank", rel: "noopener noreferrer" })}
                   className={`mt-auto self-start pt-[clamp(1rem,2vh,1.75rem)] text-[clamp(0.85rem,0.7rem+0.35vw,1.3rem)] group-hover:underline ${item.color}`}
                 >
                   {item.link.label}
