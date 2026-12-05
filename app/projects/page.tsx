@@ -327,7 +327,7 @@ export default function Projects() {
 
                   <div className="relative mt-[clamp(1rem,2vh,1.75rem)] flex flex-wrap gap-2">
                     {project.tags.map((t) => (
-                      <span key={t} className={`rounded-full border px-3 py-1 text-[clamp(0.75rem,0.55rem+0.3vw,1.15rem)] ${a.chip}`}>
+                      <span key={t} className={`rounded-none border px-3 py-1 text-[clamp(0.75rem,0.55rem+0.3vw,1.15rem)] ${a.chip}`}>
                         {t}
                       </span>
                     ))}
