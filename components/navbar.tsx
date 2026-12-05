@@ -34,6 +34,7 @@ return (
         <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 hidden group-hover:block">
           <div className="flex flex-col bg-slate-900/80 backdrop-blur-md border border-white/10 rounded-lg text-sm min-w-[120px] shadow-lg">
             <Link href="/experience#msi" className="px-4 py-2 hover:text-orange-300 transition">IR Intern</Link>
+            <Link href="/experience#redteam" className="px-4 py-2 hover:text-orange-300 transition">Red Team</Link>
             <Link href="/experience#soc" className="px-4 py-2 hover:text-orange-300 transition">SOC Analyst</Link>
             <Link href="/experience#ssl" className="px-4 py-2 hover:text-orange-300 transition">Cyber Club</Link>
             <Link href="/experience#research" className="px-4 py-2 hover:text-orange-300 transition">Research</Link>
@@ -57,9 +58,12 @@ return (
     </button>
     {expOpen && (
     <div className="flex flex-col pl-4 text-sm">
+      <Link href="/experience#msi" className="py-1">IR Intern</Link>
+      <Link href="/experience#redteam" className="py-1">Red Team</Link>
       <Link href="/experience#soc" className="py-1">SOC Analyst</Link>
       <Link href="/experience#research" className="py-1">Research</Link>
       <Link href="/experience#ssl" className="py-1">SSL</Link>
+      <Link href="/experience#it" className="py-1">IT Intern</Link>
     </div>)}
 
     <Link href="/projects" className="py-2 text-red-300">Projects</Link>
