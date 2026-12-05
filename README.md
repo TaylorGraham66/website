@@ -44,3 +44,4 @@ A personal portfolio site showcasing my skills, experience, and projects.
 
 - [ ] Combine the Publications and CxC pages
 - [ ] Add affiliations somewhere on the site
+- [ ] Add animations for mobile
