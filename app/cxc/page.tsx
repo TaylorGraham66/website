@@ -60,7 +60,7 @@ export default function CxC() {
 
         {/* Header */}
         <header className="text-center">
-          <h1 className="bg-linear-to-r from-green-300 via-blue-300 to-red-300 bg-clip-text text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-transparent">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-green-300">
             CxC
           </h1>
           <p className="mx-auto mt-[clamp(0.75rem,2vh,1.5rem)] max-w-[70ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] leading-relaxed text-gray-300">

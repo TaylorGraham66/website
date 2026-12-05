@@ -336,7 +336,7 @@ export default function Experience() {
 
         {/* Header */}
         <header className="mb-[clamp(3rem,8vh,6rem)] text-center">
-          <h1 className="bg-linear-to-r from-orange-300 via-cyan-300 to-purple-300 bg-clip-text text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-transparent">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-orange-300">
             Experience
           </h1>
           <p className="mx-auto mt-3 max-w-[60ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] text-gray-300">

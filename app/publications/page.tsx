@@ -7,7 +7,7 @@ export default function Publications() {
 
         {/* Header */}
         <header className="text-center">
-          <h1 className="bg-linear-to-r from-purple-300 via-fuchsia-300 to-purple-100 bg-clip-text text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-transparent">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-purple-300">
             Publications
           </h1>
         </header>
