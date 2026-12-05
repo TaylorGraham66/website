@@ -82,7 +82,7 @@ export default function CxC() {
           {items.map((item) => (
             <article
               key={item.title}
-              className={`group relative flex flex-col overflow-hidden rounded-[clamp(0.75rem,1vw,1.5rem)] border border-white/10 bg-white/5 p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition hover:bg-white/10 ${item.hover}`}
+              className={`reveal group relative flex flex-col overflow-hidden rounded-[clamp(0.75rem,1vw,1.5rem)] border border-white/10 bg-white/5 p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:shadow-2xl motion-reduce:hover:translate-y-0 ${item.hover}`}
             >
               <div className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r ${item.bar} to-transparent`} />
               <h2 className={`mb-[clamp(0.5rem,1.5vh,1.25rem)] text-[clamp(1.25rem,0.9rem+1vw,2.6rem)] font-semibold leading-tight ${item.color}`}>

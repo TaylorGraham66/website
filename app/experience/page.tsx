@@ -376,7 +376,7 @@ export default function Experience() {
 
                 {/* Card */}
                 <article
-                  className={`relative col-start-2 row-start-1 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${a.hover} ${
+                  className={`reveal relative col-start-2 row-start-1 min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,0.75rem+1.5vw,3.5rem)] shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${a.hover} ${
                     cardRight ? "md:col-start-3" : "md:col-start-1"
                   }`}
                 >
@@ -431,7 +431,7 @@ export default function Experience() {
                 {/* Large art on the opposite side (desktop) */}
                 <div
                   aria-hidden="true"
-                  className={`hidden min-w-0 row-start-1 flex-col items-center justify-center gap-[clamp(1rem,2vh,2rem)] px-[clamp(1rem,2vw,3rem)] md:flex ${
+                  className={`reveal hidden min-w-0 row-start-1 flex-col items-center justify-center gap-[clamp(1rem,2vh,2rem)] px-[clamp(1rem,2vw,3rem)] md:flex ${
                     cardRight ? "md:col-start-1" : "md:col-start-3"
                   }`}
                 >

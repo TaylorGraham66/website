@@ -126,7 +126,7 @@ export default function Skills() {
         {categories.map((cat, ci) => (
           <section key={cat.title} aria-labelledby={`skill-cat-${ci}`}>
             {/* Category heading with fading rules on each side */}
-            <div className="mb-[clamp(1.25rem,3vh,2.5rem)] flex items-center gap-[clamp(0.75rem,2vw,2rem)]">
+            <div className="reveal mb-[clamp(1.25rem,3vh,2.5rem)] flex items-center gap-[clamp(0.75rem,2vw,2rem)]">
               <span aria-hidden="true" className={`h-px flex-1 bg-linear-to-r from-transparent ${cat.line}`} />
               <h2
                 id={`skill-cat-${ci}`}
@@ -143,8 +143,8 @@ export default function Skills() {
                   key={skill}
                   className={
                     cat.featured
-                      ? "w-full sm:w-[calc((100%-var(--g))/2)] lg:w-[calc((100%-2*var(--g))/3)] lg:max-w-[34rem]"
-                      : "w-[calc((100%-var(--g))/2)] md:w-[calc((100%-3*var(--g))/4)]"
+                      ? "reveal w-full sm:w-[calc((100%-var(--g))/2)] lg:w-[calc((100%-2*var(--g))/3)] lg:max-w-[34rem]"
+                      : "reveal w-[calc((100%-var(--g))/2)] md:w-[calc((100%-3*var(--g))/4)]"
                   }
                 >
                   <div
