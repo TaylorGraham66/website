@@ -391,7 +391,7 @@ export default function Experience() {
                           {job.title}
                         </h2>
                         {job.current && (
-                          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${a.chip}`}>
+                          <span className={`rounded-none border px-2.5 py-0.5 text-xs font-medium ${a.chip}`}>
                             Current
                           </span>
                         )}
