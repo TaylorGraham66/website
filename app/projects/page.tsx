@@ -203,6 +203,15 @@ export default function Projects() {
     <main className="px-[clamp(1rem,3vw,3rem)] py-[clamp(2.5rem,7vh,6rem)] text-white">
       <div className="mx-auto flex w-full max-w-[min(100%,140rem)] flex-col gap-[clamp(2.5rem,7vh,6rem)]">
 
+        {/* Header (same format as Experience and Skills; title uses the Projects red from the navbar and home page) */}
+        <header className="text-center">
+          <h1 className="text-[clamp(2.25rem,1.25rem+3.5vw,6.5rem)] font-bold tracking-tight text-red-300">
+            Projects
+          </h1>
+          <p className="mx-auto mt-3 max-w-[60ch] text-[clamp(1rem,0.75rem+0.6vw,1.8rem)] text-gray-300">
+            Apps, labs, presentations, and builds.
+          </p>
+        </header>
 
         {/* Carousel */}
         <section
